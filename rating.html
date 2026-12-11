@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Числовая карусель · Рейтинг</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="rating.js"></script>
+  </head>
+  <body>
+    <header>
+      <b><img src="reward.png" alt="" /> Числовая карусель</b>
+      <nav><a href="index.html">На главную</a></nav>
+    </header>
+    <main class="results">
+      <section id="final" hidden>
+        <h2 id="reason"></h2>
+        <p id="summary"></p>
+        <div id="stars"></div>
+      </section>
+      <h2>Рейтинг игроков</h2>
+      <p>
+        Лучшие результаты по имени в этом браузере. При равных баллах выше тот, кто прошёл
+        больше уровней.
+      </p>
+      <p id="warning" role="status"></p>
+      <table>
+        <thead>
+          <tr>
+            <th>Место</th>
+            <th>Игрок</th>
+            <th>Уровни</th>
+            <th>Баллы</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p><a class="primary" id="restart" href="index.html">Новая игра</a></p>
+    </main>
+    <footer>Курсовая работа · Вариант 8</footer>
+  </body>
+</html>

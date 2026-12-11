@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Числовая карусель · Старт</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="wheel.js"></script>
+    <script defer src="index.js"></script>
+  </head>
+  <body>
+    <header>
+      <b><img src="reward.png" alt="" /> Числовая карусель</b>
+      <nav><a href="rating.html">Рейтинг</a></nav>
+    </header>
+    <main class="layout">
+      <section>
+        <h1>Числовая<br /><em>карусель</em></h1>
+        <p>
+          Решай головоломки и выбирай ответ в кабинке колеса.
+        </p>
+        <form id="entry">
+          <label for="player">Имя игрока</label>
+          <input
+            id="player"
+            required
+            maxlength="24"
+            placeholder="Как тебя зовут?"
+            autocomplete="nickname"
+          />
+          <button class="primary"><img src="entry.png" alt="" /> Взять билет</button>
+        </form>
+        <details>
+          <summary>Как играть</summary>
+          <p>
+            На каждом уровне пять тем: числовой ряд, знаки, цифра, правило пары и сравнение выражений. Порядок заданий меняется.
+          </p>
+          <p>
+            На каждом уровне реши 5 заданий, хотя бы 4 верно. Время, награда и штраф
+            указаны перед стартом. При чтении объяснения таймер на паузе. Нажми «Далее», Enter или пробел, чтобы продолжить. Если время истекло
+            или ты вышел досрочно, игра заканчивается.
+          </p>
+        </details>
+      </section>
+      <div class="board">
+        <img src="stand.png" alt="" />
+        <div id="rotor"><div class="spokes"></div></div>
+        <strong id="center"></strong>
+      </div>
+    </main>
+    <footer>Курсовая работа · Вариант 8</footer>
+  </body>
+</html>
+

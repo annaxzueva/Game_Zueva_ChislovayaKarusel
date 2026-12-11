@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Числовая карусель · Игра</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="wheel.js"></script>
+    <script defer src="levels.js"></script>
+    <script defer src="tasks.js"></script>
+    <script defer src="questions.js"></script>
+    <script defer src="controls.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <header>
+      <b><img src="reward.png" alt="" /> Числовая карусель</b>
+      <nav><button id="quit">Завершить игру</button></nav>
+    </header>
+    <main class="layout">
+      <section>
+        <div class="stats">
+          <b id="name"></b><span id="points"></span><b id="clock"></b>
+        </div>
+        <progress id="time" aria-label="Оставшееся время"></progress>
+        <p id="step"></p>
+        <h2 id="task"></h2>
+        <div id="intro">
+          <p id="rules"></p>
+          <button class="primary" id="start">Начать уровень</button>
+        </div>
+        <div id="play" hidden>
+          <p id="sequence" class="expression"></p>
+          <div class="sequence"><span id="answer-slot" aria-label="Ячейка ответа">?</span></div>
+          <p id="message" role="status"></p>
+          <button type="button" id="next" hidden>Далее</button>
+        </div>
+        <small
+          >Нажми на число, перетащи его в выделенную ячейку или выбери кабинку стрелкой и
+          нажми Enter.</small
+        >
+      </section>
+      <div class="board">
+        <img src="stand.png" alt="" />
+        <div id="rotor"><div class="spokes"></div></div>
+        <strong id="center"></strong>
+      </div>
+    </main>
+    <footer>Курсовая работа · Вариант 8</footer>
+  </body>
+</html>
+

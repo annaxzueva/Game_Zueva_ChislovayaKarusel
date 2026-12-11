@@ -1,0 +1,412 @@
+/* Общие стили */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: auto;
+  width: min(1080px, 92%);
+  background: #fff8f4;
+  color: #432345;
+  font: 17px/1.5 system-ui, sans-serif;
+}
+
+header,
+footer,
+.stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 17px 0;
+  border-bottom: 2px solid #f3d4de;
+}
+
+footer {
+  border-top: 2px solid #f3d4de;
+  border-bottom: none;
+  font-size: 14px;
+}
+
+img {
+  image-rendering: pixelated;
+}
+
+header img,
+#stars img {
+  width: 29px;
+  vertical-align: middle;
+}
+
+a,
+button,
+summary {
+  color: inherit;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button,
+input {
+  font: inherit;
+  border: 2px solid #693452;
+  background: white;
+  padding: 10px 15px;
+  border-radius: 12px;
+  color: inherit;
+}
+
+button:hover,
+a:hover {
+  filter: brightness(.94);
+}
+
+:focus-visible {
+  outline: 4px solid #6249d1;
+  outline-offset: 4px;
+}
+
+/* Сетка страницы и форма */
+.layout {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  align-items: center;
+  gap: 6%;
+  padding: 5vh 0;
+}
+
+section {
+  min-width: 0;
+}
+
+h1,
+h2 {
+  font: bold clamp(36px, 5.8vw, 78px)/1 "Courier New", monospace;
+  letter-spacing: -.06em;
+  margin: 0;
+}
+
+h1 em {
+  color: #bc396b;
+  font-style: normal;
+  text-shadow: 3px 4px #fed1e0;
+}
+
+h2 {
+  font-size: clamp(26px, 3vw, 40px);
+}
+
+form {
+  display: grid;
+  gap: 10px;
+  max-width: 350px;
+}
+
+input {
+  width: 100%;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #ffd879;
+  border: 2px solid #754128;
+  border-radius: 12px;
+  padding: 12px 22px;
+  box-shadow: 0 4px #935032;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.primary img {
+  width: 42px;
+}
+
+details,
+small {
+  display: block;
+  margin-top: 22px;
+}
+
+/* Игровое поле и вращение колеса */
+.board {
+  position: relative;
+  aspect-ratio: 1;
+  background: radial-gradient(#efcadc 1px, transparent 1px) 0 0/16px 16px, #ffeaf2;
+  border: 2px solid #e9b5cd;
+  border-radius: 32px;
+  box-shadow: 0 6px #f2d1df;
+}
+
+.board > img,
+#rotor,
+#rotor > img:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+#rotor {
+  transform-origin: 49.5% 45%;
+  transform: rotate(var(--angle, 0deg));
+  transition: --angle var(--speed, .65s) ease-in-out;
+}
+
+.cabin {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(calc(0deg - var(--angle, 0deg)));
+  width: 7.5%;
+}
+
+button.cabin,
+#center {
+  display: grid;
+  place-items: center;
+  border: 3px solid #392345;
+  border-radius: 12px;
+  background: #fffef8;
+  box-shadow: 0 4px #392345;
+  font: bold clamp(21px, 2.5vw, 32px) monospace;
+  padding: 0;
+  width: max(44px, 13%);
+  height: max(44px, 10%);
+  touch-action: none;
+  user-select: none;
+  z-index: 1;
+}
+
+#center {
+  position: absolute;
+  left: 49.5%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  background: #ffdc72;
+  border-radius: 50%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+#center:empty {
+  display: none;
+}
+
+/* Счёт, таймер и числовой ряд */
+.stats {
+  padding: 0;
+  border: 0;
+  flex-wrap: wrap;
+}
+
+#name {
+  overflow-wrap: anywhere;
+}
+
+progress {
+  width: 100%;
+  accent-color: #bd396d;
+}
+
+.sequence {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.sequence > * {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 52px;
+  border: 2px solid #e2bbcd;
+  border-radius: 12px;
+  font: bold 24px monospace;
+  background: white;
+}
+
+.sequence strong {
+  background: #ffdc72;
+}
+
+.sequence .active {
+  border: 3px dashed #af3266;
+  background: #ffe1ed;
+}
+
+.sequence .over,
+button.cabin:focus-visible {
+  background: #ffe18b;
+}
+
+button.good {
+  background: #a3edcf;
+}
+
+button.bad {
+  background: #ffafb5;
+}
+
+#message {
+  min-height: 1.5em;
+  margin: 10px 0;
+}
+
+/* Итоги и рейтинг */
+.results {
+  max-width: 720px;
+  margin: 40px auto;
+  overflow-wrap: anywhere;
+}
+
+#final {
+  background: #ffe7f1;
+  padding: 24px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+td,
+th {
+  padding: 10px 5px;
+  border-bottom: 1px solid #deb6c8;
+}
+
+.current {
+  background: #ffedbd;
+}
+
+/* Мобильная версия */
+@media (max-width: 720px) {
+  body {
+    font-size: 16px;
+  }
+
+  header {
+    font-size: 14px;
+    padding: 10px 0;
+  }
+
+/* Сетка страницы и форма */
+  .layout {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px 0;
+  }
+
+  section,
+  .board {
+    width: min(100%, 440px);
+  }
+
+  #step {
+    margin: 5px 0;
+  }
+
+  .sequence {
+    margin-top: 8px;
+  }
+
+  small {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  body:has(#play:not([hidden])) small {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #rotor {
+    transition: none;
+  }
+}
+
+/* Карточка при перетаскивании */
+.ghost {
+  position: fixed;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 5;
+  background: #ffd879;
+  border: 2px solid;
+  padding: 8px 15px;
+  border-radius: 10px;
+}
+
+/* Спицы и кольца колеса */
+.spokes {
+  position: absolute;
+  left: 17.5%;
+  top: 13%;
+  width: 64%;
+  height: 64%;
+  border: 5px solid #ce4774;
+  border-radius: 50%;
+}
+
+.ray {
+  position: absolute;
+  bottom: 50%;
+  left: 43.417%;
+  width: 13.166%;
+  height: 50%;
+  transform-origin: center bottom;
+  pointer-events: none;
+}
+
+.ray::before,
+.ray::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 101%;
+  background: #99376c;
+  transform-origin: center top;
+  transform: translateX(-50%) rotate(7.5deg);
+}
+
+.ray::after {
+  transform: translateX(-50%) rotate(-7.5deg);
+}
+
+.spokes:before,
+.spokes:after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 16%;
+  border: 5px solid #11ac9e;
+  border-radius: 50%;
+}
+
+.spokes:after {
+  inset: 40%;
+  background: #ffdc72;
+  border-color: #ce4774;
+}
+
+
+.expression {
+  font: bold clamp(20px, 3vw, 30px) monospace;
+  margin: 16px 0 8px;
+}
+button.cabin[hidden] {
+  display: none;
+}
