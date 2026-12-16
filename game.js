@@ -4,7 +4,9 @@ const player = new URLSearchParams(location.hash.slice(1))
   .slice(0, 24);
 if (!player) location.replace('index.html');
 el('name').textContent = player;
+console.log('Имя игрока:', player);
 
+// result хранит имя, очки, число ответов и пройденных уровней одной партии.
 const result = {
   id: Date.now() + '-' + Math.random(),
   player,
@@ -13,6 +15,7 @@ const result = {
   correct: 0,
   attempts: 0
 };
+// remaining — очередь вопросов, current — текущий вопрос, deadline — время окончания.
 let level, remaining, current, hits, deadline, timer, transition;
 let turns = 0;
 let phase, target;
@@ -37,6 +40,9 @@ el('start').onclick = () => {
   if (phase !== 'ready') return;
   hits = 0;
   remaining = pickQuestions(result.passed);
+  if (Math.random() < 0.8) {
+    remaining[Math.floor(Math.random() * remaining.length)].comet = true;
+  }
   el('intro').hidden = true;
   el('play').hidden = false;
   deadline = Date.now() + level.seconds * 1000;
@@ -58,4 +64,30 @@ function finish(reason) {
 // Завершает партию по просьбе игрока.
 el('quit').onclick = () => finish('Игра завершена досрочно');
 
+// data-level хранит индекс выбранного уровня; тренировочная партия начинается заново.
+for (const button of el('debug').querySelectorAll('[data-level]')) {
+  button.onclick = () => {
+    clearInterval(timer);
+    clearTimeout(transition);
+    Object.assign(result, { practice: true, passed: Number(button.dataset.level), score: 0, correct: 0, attempts: 0 });
+    el('debug').open = false;
+    prepare();
+  };
+}
+
+// Пропуск сохраняет счёт и переводит партию в тренировочный режим.
+el('skip-task').onclick = () => {
+  if (!['turn', 'answer', 'feedback'].includes(phase)) return;
+  result.practice = true;
+  el('debug').open = false;
+  if (phase !== 'feedback') {
+    if (!tick()) return;
+    clearTimeout(transition);
+    clearInterval(timer);
+    pausedAt = Date.now();
+    phase = 'feedback';
+    if (!remaining.length && hits >= 4) result.passed++;
+  }
+  advance();
+};
 prepare();

@@ -15,15 +15,31 @@ const levels = [
   },
   {
     title: 'Головоломки',
-    seconds: 150,
+    seconds: 225,
     reward: 30,
     fine: 9,
     speed: 350
   }
 ];
+
+
 // Показывает правила уровня перед запуском таймера.
 function prepare() {
+  board.classList.remove('stormy');
+  clearTrig();
   phase = 'ready';
+  el('skip-task').disabled = true;
+  el('comet').hidden = true;
+  rotor.classList.toggle('workshop', result.passed === 2);
+  document.querySelector('.review-next')?.remove();
+  el('pieces').replaceChildren();
+  rotor.classList.remove('turbo', 'jam');
+  el('next').hidden = true;
+  el('guide').textContent = [
+    'Выбери кабинку мышью или стрелками и Enter.',
+    'Заполни оба пропуска в любом порядке. Карточки можно менять местами и возвращать в колесо. Затем нажми «Проверить».',
+    'Расставь восемь операций так, чтобы все восемь выражений дали число в центре. Можно выбрать карточку и кабинку по очереди.'
+  ][result.passed];
   level = levels[result.passed];
   el('intro').hidden = false;
   el('play').hidden = true;
@@ -42,7 +58,7 @@ function prepare() {
     '.';
   el('center').textContent = '';
   for (const button of cabins) {
-    button.hidden = false;
+    button.hidden = result.passed < 2 && button.dataset.position % 2 === 1;
     button.disabled = true;
     button.className = 'cabin';
     button.textContent = '?';

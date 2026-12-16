@@ -7,17 +7,20 @@ document.addEventListener('keydown', (event) => {
   cabins[(((position - turns) % 4) + 4) % 4].focus();
 });
 
-for (const button of cabins) {
+// Восстанавливает управление обычным ответом после тренировочного перехода.
+function bindAnswer(button) {
+  button.removeAttribute('aria-pressed');
+  // origin хранит точку нажатия, ghost — копию ответа под указателем.
   let origin, ghost;
 
   // Принимает клик или Enter, исключая клик после перетаскивания.
   button.onclick = (event) => {
-    if (event.detail === 0 || !origin?.dragged) choose(button);
+    if (event.detail === 0 || !origin?.dragged) choose(button, event.detail === 0 ? 'keyboard' : 'click');
   };
 
   // Запоминает точку нажатия и захватывает указатель.
   button.onpointerdown = (event) => {
-    if (button.disabled || !event.isPrimary || event.button !== 0) return;
+    if (current?.symbol || button.disabled || !event.isPrimary || event.button !== 0) return;
     origin = { x: event.clientX, y: event.clientY, id: event.pointerId };
     button.setPointerCapture(event.pointerId);
   };
@@ -45,7 +48,7 @@ for (const button of cabins) {
   // Принимает число, отпущенное над активной ячейкой.
   button.onpointerup = (event) => {
     if (ghost && document.elementFromPoint(event.clientX, event.clientY) === target)
-      choose(button);
+      choose(button, 'drag');
   };
 
   // Убирает копию числа и подсветку после перетаскивания.

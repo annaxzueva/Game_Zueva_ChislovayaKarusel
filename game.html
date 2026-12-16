@@ -8,6 +8,9 @@
     <script defer src="wheel.js"></script>
     <script defer src="levels.js"></script>
     <script defer src="tasks.js"></script>
+    <script defer src="card-board.js"></script>
+    <script defer src="workshop.js"></script>
+    <script defer src="trig.js"></script>
     <script defer src="questions.js"></script>
     <script defer src="controls.js"></script>
     <script defer src="game.js"></script>
@@ -25,6 +28,7 @@
         <progress id="time" aria-label="Оставшееся время"></progress>
         <p id="step"></p>
         <h2 id="task"></h2>
+        
         <div id="intro">
           <p id="rules"></p>
           <button class="primary" id="start">Начать уровень</button>
@@ -32,21 +36,29 @@
         <div id="play" hidden>
           <p id="sequence" class="expression"></p>
           <div class="sequence"><span id="answer-slot" aria-label="Ячейка ответа">?</span></div>
+          <div id="pieces"></div>
           <p id="message" role="status"></p>
           <button type="button" id="next" hidden>Далее</button>
         </div>
-        <small
-          >Нажми на число, перетащи его в выделенную ячейку или выбери кабинку стрелкой и
-          нажми Enter.</small
-        >
+        <small id="guide"></small>
       </section>
       <div class="board">
+        <div class="sky" aria-hidden="true">
+          <img class="sun" src="sun.png" alt="">
+          <div class="drift"><img src="cloud.png" alt=""><img src="storm.png" alt=""></div>
+          <div class="drift"><img src="cloud.png" alt=""><img src="storm.png" alt=""></div>
+          <div class="drift"><img src="cloud.png" alt=""><img src="storm.png" alt=""></div>
+        </div>
+        <div class="strike" aria-hidden="true">
+          <img src="bolt.png" alt="">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div><img id="comet" src="reward.png" alt="" hidden>
         <img src="stand.png" alt="" />
         <div id="rotor"><div class="spokes"></div></div>
         <strong id="center"></strong>
       </div>
     </main>
-    <footer>Курсовая работа · Вариант 8</footer>
+    <footer>Курсовая работа · Вариант 8<details id="debug"><summary>Отладка уровней</summary><p>Тренировка без записи в рейтинг</p><button data-level="0">Уровень 1</button> <button data-level="1">Уровень 2</button> <button data-level="2">Уровень 3</button> <button type="button" id="skip-task" disabled>Пропустить задание</button></details></footer>
   </body>
 </html>
 
